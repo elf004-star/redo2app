@@ -541,7 +541,8 @@ function renderVisualization() {
                             .attr("y", yPos)
                             .attr("width", width - margin.left - margin.right)
                             .attr("height", bandHeight)
-                            .attr("fill", isNewLayer ? "#D3D3D3" : "#f8f9fa"); // 新层位灰色背景
+                            .attr("fill", isNewLayer ? "#D3D3D3" : "#f8f9fa") // 新层位灰色背景
+                            .attr("data-strat", stratName); // 添加层段标识
 
                         
                         // 只在第一个子地层位置显示大层标签
@@ -658,9 +659,10 @@ function renderVisualization() {
                                 .on("start", dragStarted)
                                 .on("drag", dragged)
                                 .on("end", dragEnded);
-                            
-                            group.call(dragBehavior);
-                            
+
+                            // 为矩形添加拖拽功能（用于改变层段）
+                            rect.call(dragBehavior);
+
                             // 为手柄也添加拖拽功能
                             leftHandle.call(dragBehavior);
                             rightHandle.call(dragBehavior);
@@ -681,7 +683,8 @@ function renderVisualization() {
                         .attr("x", margin.left)
                         .attr("y", yPos)
                         .attr("width", width - margin.left - margin.right)
-                        .attr("height", bandHeight);
+                        .attr("height", bandHeight)
+                        .attr("data-strat", stratName); // 添加层段标识
                     
                     // 添加Y轴标签 - 只有当这个层位尚未显示标签时才显示
                     if (stratName !== lastStratName) {
@@ -797,9 +800,10 @@ function renderVisualization() {
                             .on("start", dragStarted)
                             .on("drag", dragged)
                             .on("end", dragEnded);
-                        
-                        group.call(dragBehavior);
-                        
+
+                        // 为矩形添加拖拽功能（用于改变层段）
+                        rect.call(dragBehavior);
+
                         // 为手柄也添加拖拽功能
                         leftHandle.call(dragBehavior);
                         rightHandle.call(dragBehavior);
@@ -819,7 +823,8 @@ function renderVisualization() {
                     .attr("y", yPos)
                     .attr("width", width - margin.left - margin.right)
                     .attr("height", bandHeight)
-                    .attr("fill", isNewLayer ? "#D3D3D3" : "#f8f9fa"); // 新层位灰色背景
+                    .attr("fill", isNewLayer ? "#D3D3D3" : "#f8f9fa") // 新层位灰色背景
+                    .attr("data-strat", stratName); // 添加层段标识
                 
                 // 添加Y轴标签
                 g.append("text")
@@ -893,7 +898,8 @@ function renderVisualization() {
                             .attr("y", yPos)
                             .attr("width", width - margin.left - margin.right)
                             .attr("height", bandHeight)
-                            .attr("fill", "#D3D3D3"); // 新层位灰色背景
+                            .attr("fill", "#D3D3D3") // 新层位灰色背景
+                            .attr("data-strat", stratName); // 添加层段标识
 
                         // 只在第一个子地层位置显示大层标签
                         if (formationIdx === 0) {
@@ -1009,9 +1015,10 @@ function renderVisualization() {
                                 .on("start", dragStarted)
                                 .on("drag", dragged)
                                 .on("end", dragEnded);
-                            
-                            group.call(dragBehavior);
-                            
+
+                            // 为矩形添加拖拽功能（用于改变层段）
+                            rect.call(dragBehavior);
+
                             // 为手柄也添加拖拽功能
                             leftHandle.call(dragBehavior);
                             rightHandle.call(dragBehavior);
@@ -1032,7 +1039,8 @@ function renderVisualization() {
                         .attr("x", margin.left)
                         .attr("y", yPos)
                         .attr("width", width - margin.left - margin.right)
-                        .attr("height", bandHeight);
+                        .attr("height", bandHeight)
+                        .attr("data-strat", stratName); // 添加层段标识
                     
                     // 添加Y轴标签 - 只有当这个层位尚未显示标签时才显示
                     if (stratName !== lastStratName) {
@@ -1148,9 +1156,10 @@ function renderVisualization() {
                             .on("start", dragStarted)
                             .on("drag", dragged)
                             .on("end", dragEnded);
-                        
-                        group.call(dragBehavior);
-                        
+
+                        // 为矩形添加拖拽功能（用于改变层段）
+                        rect.call(dragBehavior);
+
                         // 为手柄也添加拖拽功能
                         leftHandle.call(dragBehavior);
                         rightHandle.call(dragBehavior);
@@ -1207,7 +1216,8 @@ function renderVisualization() {
                 .attr("y", yPos)
                 .attr("width", width - margin.left - margin.right)
                 .attr("height", bandHeight)
-                .attr("fill", isNewLayer ? "#D3D3D3" : "#f8f9fa"); // 新层位灰色背景
+                .attr("fill", isNewLayer ? "#D3D3D3" : "#f8f9fa") // 新层位灰色背景
+                .attr("data-strat", stratName); // 添加层段标识
                 
                 // 添加Y轴标签
                 g.append("text")
@@ -1307,9 +1317,10 @@ function renderVisualization() {
                         .on("start", dragStarted)
                         .on("drag", dragged)
                         .on("end", dragEnded);
-                    
-                    group.call(dragBehavior);
-                    
+
+                    // 为矩形添加拖拽功能（用于改变层段）
+                    rect.call(dragBehavior);
+
                     // 为手柄也添加拖拽功能
                     leftHandle.call(dragBehavior);
                     rightHandle.call(dragBehavior);
@@ -1362,7 +1373,8 @@ function renderVisualization() {
                     .attr("y", yPos)
                     .attr("width", width - margin.left - margin.right)
                     .attr("height", bandHeight)
-                    .attr("fill", "#D3D3D3"); // 新层位灰色背景
+                    .attr("fill", "#D3D3D3") // 新层位灰色背景
+                    .attr("data-strat", stratName); // 添加层段标识
 
                 // 添加Y轴标签
                 g.append("text")
@@ -1462,9 +1474,10 @@ function renderVisualization() {
                         .on("start", dragStarted)
                         .on("drag", dragged)
                         .on("end", dragEnded);
-                    
-                    group.call(dragBehavior);
-                    
+
+                    // 为矩形添加拖拽功能（用于改变层段）
+                    rect.call(dragBehavior);
+
                     // 为手柄也添加拖拽功能
                     leftHandle.call(dragBehavior);
                     rightHandle.call(dragBehavior);
@@ -1675,25 +1688,49 @@ function dragStarted(event, d) {
     d3.select(this).raise().attr("stroke", "#000").attr("stroke-width", 2);
 }
 
-function dragged(event, d) {
+function dragged(event) {
     // 获取当前元素
     const element = d3.select(this);
     const parentGroup = element.node().parentNode;
     const groupSelection = d3.select(parentGroup);
-    
+
     // 获取原始数据
     const originalData = groupSelection.datum();
-    
+
     // 判断是拖拽整个矩形还是手柄
     const isHandle = element.classed("drag-handle");
     const side = element.attr("data-side");
-    
+
     if (isHandle && side) {
         // 调整边界的手柄
         adjustBoundary(groupSelection, side, event.x);
     } else {
-        // 整体拖拽移动位置
-        moveFormation(groupSelection, event.x);
+        // 拖拽矩形中间：只用于改变层段，不移动位置
+        // 添加视觉反馈：高亮目标层段
+        const mouseY = event.y;
+        const targetStrat = findStratigraphyAtY(mouseY);
+
+        // 移除之前的高亮
+        d3.selectAll(".layer-band").classed("drop-target-highlight", false);
+        d3.selectAll(".layer-text").classed("drop-target-text", false);
+
+        // 如果找到目标层段且不是当前层段，则高亮显示
+        if (targetStrat && targetStrat !== originalData['所属层位']) {
+            // 高亮目标层段的背景
+            d3.selectAll(".layer-band")
+                .filter(function() {
+                    const bandStrat = d3.select(this).attr("data-strat");
+                    return bandStrat === targetStrat;
+                })
+                .classed("drop-target-highlight", true);
+
+            // 高亮目标层段的文本
+            d3.selectAll(".layer-text")
+                .filter(function() {
+                    return d3.select(this).text() === targetStrat;
+                })
+                .classed("drop-target-text", true);
+        }
     }
 }
 
@@ -1815,8 +1852,63 @@ function moveFormation(group, mouseX) {
     updateRawDataFromGroup(group, formationData);
 }
 
-function dragEnded(event, d) {
+function dragEnded(event) {
     d3.select(this).attr("stroke", null).attr("stroke-width", null);
+
+    // 移除所有高亮效果
+    d3.selectAll(".layer-band").classed("drop-target-highlight", false);
+    d3.selectAll(".layer-text").classed("drop-target-text", false);
+
+    // 检查是否需要改变所属层位
+    const element = d3.select(this);
+    const parentGroup = element.node().parentNode;
+    const groupSelection = d3.select(parentGroup);
+    const formationData = groupSelection.datum();
+
+    // 获取鼠标的Y坐标
+    const mouseY = event.y;
+
+    // 查找鼠标所在的层段
+    const targetStrat = findStratigraphyAtY(mouseY);
+
+    if (targetStrat && targetStrat !== formationData['所属层位']) {
+        // 直接更新数据，不需要确认
+        formationData['所属层位'] = targetStrat;
+
+        // 更新原始数据数组
+        updateRawDataFromGroup(groupSelection, formationData);
+
+        // 重新渲染整个图表
+        renderVisualization();
+
+        console.log(`已将 ${formationData['地层名称']} 从 ${formationData['所属层位']} 移动到 ${targetStrat}`);
+    }
+}
+
+/**
+ * 根据Y坐标查找对应的层段
+ * @param {number} mouseY - 鼠标的Y坐标
+ * @returns {string|null} - 层段名称，如果没有找到则返回null
+ */
+function findStratigraphyAtY(mouseY) {
+    if (!yScale) return null;
+
+    // 查找所有背景条带，检查鼠标是否在其范围内
+    let targetStrat = null;
+
+    d3.selectAll(".layer-band").each(function() {
+        const band = d3.select(this);
+        const stratName = band.attr("data-strat");
+        const yPos = parseFloat(band.attr("y"));
+        const height = parseFloat(band.attr("height"));
+
+        // 检查鼠标Y坐标是否在这个层段的范围内
+        if (mouseY >= yPos && mouseY <= yPos + height) {
+            targetStrat = stratName;
+        }
+    });
+
+    return targetStrat;
 }
 
 async function exportData() {
